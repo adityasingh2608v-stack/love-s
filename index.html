@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Yes or No</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%); /* Gorgeous gradient background */
+            color: #d63384;
+            padding: 20px;
+            margin: 0;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+        /* Add floating hearts and teddy bears for extra romance */
+        .floating-emojis {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .floating-emojis div {
+            position: absolute;
+            font-size: 2em;
+            animation: float 10s infinite linear;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+        h1 {
+            font-size: 1.8em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .buttons {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            margin: 10px;
+            border: none;
+            border-radius: 25px; /* More rounded for attractiveness */
+            cursor: pointer;
+            min-width: 120px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease; /* Smooth hover effect */
+        }
+        button:hover {
+            transform: scale(1.05); /* Slight scale on hover for desktop */
+        }
+        #yes {
+            background-color: #ff69b4;
+            color: white;
+        }
+        #no {
+            background-color: #fff;
+            color: #d63384;
+            border: 2px solid #d63384;
+            position: relative;
+        }
+        .message {
+            display: none;
+            font-size: 1.5em;
+            margin-top: 30px;
+            background-color: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        /* Media query for very small screens */
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5em;
+            }
+            button {
+                font-size: 1em;
+                padding: 12px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-emojis">
+        <div style="left: 10%; animation-delay: 0s;">🧸</div>
+        <div style="left: 20%; animation-delay: 2s;">❤️</div>
+        <div style="left: 30%; animation-delay: 4s;">🧸</div>
+        <div style="left: 40%; animation-delay: 6s;">❤️</div>
+        <div style="left: 50%; animation-delay: 8s;">🧸</div>
+        <div style="left: 60%; animation-delay: 1s;">❤️</div>
+        <div style="left: 70%; animation-delay: 3s;">🧸</div>
+        <div style="left: 80%; animation-delay: 5s;">❤️</div>
+        <div style="left: 90%; animation-delay: 7s;">🧸</div>
+    </div>
+    <h1>lala do you love me? 🧸 ❤️</h1>
+    <div class="buttons">
+        <button id="yes">Yes</button>
+        <button id="no">No</button>
+    </div>
+    <div class="message" id="message">
+        i knew it that you only love me i also love you 😘 ❤️ 🧸
+    </div>
+
+    <script>
+        const noButton = document.getElementById('no');
+        const yesButton = document.getElementById('yes');
+        const message = document.getElementById('message');
+
+        // Array of texts to cycle through when No is clicked
+        const noTexts = [
+            "No",
+            "[No]Really? Think again janu!😂",
+            "[No]Are you sure? sona😂",
+            "[No]No it is wrong choice jana !😂",
+            "[No]Come on , lala i know you love me say yes!😂",
+            "[No]no 😂"
+        ];
+        let textIndex = 0;
+
+        noButton.addEventListener('click', () => {
+            // Move the No button to a random position within the viewport
+            const x = Math.random() * (window.innerWidth - 120); // Account for button width
+            const y = Math.random() * (window.innerHeight - 60); // Account for button height
+            noButton.style.left = `${x}px`;
+            noButton.style.top = `${y}px`;
+            noButton.style.position = 'absolute';
+
+            // Change the text
+            textIndex = (textIndex + 1) % noTexts.length;
+            noButton.textContent = noTexts[textIndex];
+        });
+
+        yesButton.addEventListener('click', () => {
+            // Hide buttons and show message
+            document.querySelector('.buttons').style.display = 'none';
+            message.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
